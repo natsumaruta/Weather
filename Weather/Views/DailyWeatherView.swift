@@ -31,6 +31,7 @@ struct DailyWeatherView: View {
                             AsyncImageView(urlStr: "https:\(forecastDay.day.condition.icon)")
                                 .padding()
                                 .scaledToFit()
+                                .scaleEffect(2.0)
 
                             //天気の説明(晴れ、曇り等)
                             Text("晴れのち曇り")
@@ -56,6 +57,11 @@ struct DailyWeatherView: View {
                                 Text(forecastDay.day.dailyChanceOfRain,format: .number)
                                 Text("%")
                             }
+                            
+                            //【平日課題】月の満ち欠け
+                            Image(forecastDay.astro.moonPhase)           .resizable()
+                                .scaledToFit()
+                                .scaleEffect(0.5)//画像の中心を基準に拡大・縮小
                         }
                         .padding()
                         .frame(

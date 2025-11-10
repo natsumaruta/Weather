@@ -48,6 +48,7 @@ struct Forecast: Codable{
 struct ForecastDay: Codable,Hashable{
     let date: String
     let day: DailyForecast //DailyForecastは自分で作った構造体名。WeatherAPIのResponse Bodyでは”day”と”hour”でさらに階層化させている
+    let astro: MoonPhase
     let hour: [HourlyForecast] // [HourlyForecast] も自分で作った構造体名。WeatherAPIのResponse Bodyでデータ型になっているので[]で囲っている
     
     
@@ -77,6 +78,14 @@ struct DailyForecast: Codable,Hashable{
         case minTemp = "mintemp_c"
         case dailyChanceOfRain = "daily_chance_of_rain"
         case condition
+    }
+}
+
+struct MoonPhase: Codable,Hashable{
+    let moonPhase: String
+    
+    enum CodingKeys: String, CodingKey {
+        case moonPhase = "moon_phase"
     }
 }
 
